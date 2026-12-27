@@ -295,7 +295,7 @@ def parse_chat_file(chat_path: Path, media_dir: Path) -> List[Message]:
         lines = fh.readlines()
 
     for raw in lines:
-        line = raw.rstrip("\n").lstrip("﻿‎‏").rstrip()
+        line = raw.rstrip("\n").lstrip("\ufeff\u200e\u200f").rstrip()
 
         matched = False
         for pattern in _LINE_PATTERNS:
@@ -367,7 +367,7 @@ def _looks_like_whatsapp_chat(path: Path) -> bool:
                 raw = fh.readline()
                 if not raw:
                     break
-                line = raw.lstrip("﻿‎‏").rstrip()
+                line = raw.lstrip("\ufeff\u200e\u200f").rstrip()
                 if line and any(p.match(line) for p in _LINE_PATTERNS):
                     return True
     except Exception:
