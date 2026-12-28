@@ -255,3 +255,7 @@ Bug reports, language-format samples, and pull requests are welcome. Please open
 ## License
 
 MIT
+
+## Spec
+
+SPEC.md is the project's spec. Update it, and its Last updated date, in the same pull request as any change to what the project does, how it runs, its limits or what's next.
